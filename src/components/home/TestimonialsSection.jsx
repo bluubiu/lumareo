@@ -41,9 +41,9 @@ const TestimonialsSection = () => {
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.2 }}
-                            className="bg-gray-50 p-10 rounded-sm text-center relative"
+                            className="bg-gray-50 p-10 rounded-sm text-center relative hover:shadow-lg transition-shadow duration-300"
                         >
-                            <div className="flex justify-center mb-6 text-yellow-500 gap-1">
+                            <div className="flex justify-center mb-6 text-[#FFDAB3] gap-1">
                                 {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}
                             </div>
                             <p className="text-gray-700 italic mb-8 relative z-10">"{t.quote}"</p>
@@ -52,7 +52,7 @@ const TestimonialsSection = () => {
                                 <img
                                     src={t.image}
                                     alt={t.name}
-                                    className="w-16 h-16 rounded-full object-cover mb-3 ring-4 ring-white"
+                                    className="w-16 h-16 rounded-full object-cover mb-3 ring-4 ring-[#FFDAB3]/50"
                                 />
                                 <h4 className="font-serif text-lg">{t.name}</h4>
                                 <span className="text-xs text-gray-500 uppercase tracking-widest">{t.role}</span>

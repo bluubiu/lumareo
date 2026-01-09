@@ -35,10 +35,11 @@ const Navbar = () => {
 
                     {/* Desktop Navigation */}
                     <div className="hidden md:flex space-x-8">
-                        <Link to="/category/skincare" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">SKINCARE</Link>
-                        <Link to="/category/makeup" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">MAKEUP</Link>
-                        <Link to="/category/sets" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">SETS</Link>
-                        <Link to="/category/accessories" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">ACCESSORIES</Link>
+                        <Link to="/" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">HOME</Link>
+                        <Link to="/#why-choose-us" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">WHY CHOOSE US</Link>
+                        <Link to="/#products" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">PRODUCTS</Link>
+                        <Link to="/#others" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">OTHERS</Link>
+                        <Link to="/#contact" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">CONTACT</Link>
                         {currentUser && ADMIN_EMAILS.includes(currentUser.email) && (
                             <Link to="/admin" className="text-sm font-bold text-red-600 hover:text-red-800 transition-colors">
                                 ADMIN
@@ -56,18 +57,15 @@ const Navbar = () => {
                                 placeholder="Search..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="pl-3 pr-8 py-1 text-sm border-b border-gray-300 focus:border-black outline-none bg-transparent w-24 focus:w-48 transition-all duration-300 placeholder-gray-400"
+                                className="pl-3 pr-8 py-1 text-sm border-b border-gray-300 focus:border-[#FFDAB3] outline-none bg-transparent w-24 focus:w-48 transition-all duration-300 placeholder-gray-400"
                             />
                             <Search size={18} strokeWidth={1.5} className="absolute right-0 top-1.5 text-gray-500 pointer-events-none" />
                         </div>
 
                         {!currentUser ? (
                             <>
-                                <Link to="/login" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">
+                                <Link to="/login" className="text-sm font-medium px-4 py-2 bg-lumareo-black text-white rounded-sm hover:bg-gray-800 transition-colors">
                                     LOGIN
-                                </Link>
-                                <Link to="/register" className="text-sm font-medium px-4 py-2 bg-lumareo-black text-white rounded-sm hover:bg-gray-800 transition-colors">
-                                    REGISTER
                                 </Link>
                             </>
                         ) : (
@@ -84,15 +82,15 @@ const Navbar = () => {
                                 <Link to="/cart" className="relative text-gray-900 hover:text-gray-600 transition-colors group">
                                     <ShoppingBag size={20} strokeWidth={1.5} />
                                     {cartCount > 0 && (
-                                        <span className="absolute -top-1.5 -right-1.5 bg-lumareo-black text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full animate-bounce-short">
+                                        <span className="absolute -top-1.5 -right-1.5 bg-[#FFDAB3] text-lumareo-black text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full animate-bounce-short">
                                             {cartCount}
                                         </span>
                                     )}
                                 </Link>
 
-                                <button onClick={handleLogout} className="text-gray-900 hover:text-gray-600 transition-colors" title="Logout">
-                                    <LogOut size={20} strokeWidth={1.5} />
-                                </button>
+                                <Link to="/profile" className="text-gray-900 hover:text-gray-600 transition-colors" title="Profile">
+                                    <User size={20} strokeWidth={1.5} />
+                                </Link>
                             </>
                         )}
                     </div>
@@ -115,13 +113,12 @@ const Navbar = () => {
                     <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                         {!currentUser ? (
                             <div className="flex flex-col space-y-2 px-3 mb-4">
-                                <Link to="/login" className="text-center w-full py-2 border border-gray-300 rounded-sm text-sm font-medium">LOGIN</Link>
-                                <Link to="/register" className="text-center w-full py-2 bg-lumareo-black text-white rounded-sm text-sm font-medium">REGISTER</Link>
+                                <Link to="/login" className="text-sm font-medium px-4 py-2 bg-lumareo-black text-white rounded-sm hover:bg-gray-800 transition-colors">LOGIN</Link>
                             </div>
                         ) : (
                             <div className="flex justify-between items-center px-3 mb-4">
                                 <span className="text-xs font-bold text-gray-500">{currentUser.email}</span>
-                                <button onClick={handleLogout} className="text-xs text-red-500 font-medium">LOG OUT</button>
+                                <Link to="/profile" className="text-xs text-lumareo-black font-medium uppercase tracking-wider">My Profile</Link>
                             </div>
                         )}
 

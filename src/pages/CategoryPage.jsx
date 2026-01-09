@@ -7,7 +7,7 @@ import Footer from '../components/Footer';
 
 const CategoryPage = () => {
     const { categoryName } = useParams();
-    const { getByCategory } = useShop();
+    const { getByCategory, newArrivals } = useShop();
 
     // Capitalize first letter for display
     const formatCategory = (str) => {
@@ -18,10 +18,14 @@ const CategoryPage = () => {
     const displayCategory = formatCategory(categoryName);
 
     // Map URL slug to data category (e.g. 'gift-sets' -> 'Sets')
-    let filterCategory = displayCategory;
-    if (categoryName === 'gift-sets' || categoryName === 'sets') filterCategory = 'Sets';
-
-    const products = getByCategory(filterCategory);
+    let products = [];
+    if (categoryName === 'new') {
+        products = newArrivals;
+    } else {
+        let filterCategory = displayCategory;
+        if (categoryName === 'gift-sets' || categoryName === 'sets') filterCategory = 'Sets';
+        products = getByCategory(filterCategory);
+    }
 
     return (
         <div className="min-h-screen bg-white">

@@ -36,10 +36,12 @@ const FAQSection = () => {
                         <div key={index} className="bg-white rounded-sm overflow-hidden shadow-sm">
                             <button
                                 onClick={() => setActiveIndex(activeIndex === index ? null : index)}
-                                className="w-full flex justify-between items-center p-6 text-left focus:outline-none"
+                                className={`w-full flex justify-between items-center p-6 text-left focus:outline-none transition-colors ${activeIndex === index ? 'bg-[#FFDAB3]/10' : 'hover:bg-gray-50'}`}
                             >
                                 <span className="font-medium text-lg text-gray-900">{faq.question}</span>
-                                {activeIndex === index ? <Minus size={20} /> : <Plus size={20} />}
+                                <div className={`transition-colors ${activeIndex === index ? 'text-[#FFDAB3]' : 'text-gray-400'}`}>
+                                    {activeIndex === index ? <Minus size={20} /> : <Plus size={20} />}
+                                </div>
                             </button>
 
                             <AnimatePresence>

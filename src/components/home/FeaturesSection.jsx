@@ -44,7 +44,7 @@ const FeaturesSection = () => {
                             transition={{ duration: 0.5, delay: index * 0.1 }}
                             className="bg-gray-50 p-8 rounded-sm hover:shadow-lg transition-shadow duration-300 group"
                         >
-                            <div className="bg-white w-14 h-14 flex items-center justify-center rounded-full mb-6 shadow-sm group-hover:bg-lumareo-black group-hover:text-white transition-colors duration-300">
+                            <div className="bg-white w-14 h-14 flex items-center justify-center rounded-full mb-6 shadow-sm group-hover:bg-[#FFDAB3] group-hover:text-lumareo-black transition-colors duration-300">
                                 {feature.icon}
                             </div>
                             <h3 className="text-xl font-serif mb-3">{feature.title}</h3>

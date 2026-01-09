@@ -49,7 +49,7 @@ const Hero = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.8 }}
                 >
-                    <a href="#new-arrivals" className="inline-block bg-white text-black px-10 py-4 uppercase tracking-widest font-medium text-sm hover:bg-black hover:text-white transition duration-500 rounded-sm">
+                    <a href="#new-arrivals" className="inline-block bg-[#FFDAB3] text-black px-10 py-4 uppercase tracking-widest font-medium text-sm hover:bg-lumareo-black hover:text-white transition duration-500 rounded-sm shadow-lg shadow-[#FFDAB3]/30">
                         Explore Collection
                     </a>
                 </motion.div>

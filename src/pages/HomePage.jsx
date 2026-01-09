@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import ProductSection from '../components/ProductSection';
@@ -13,10 +14,24 @@ import FeaturesSection from '../components/home/FeaturesSection';
 import ProcessSection from '../components/home/ProcessSection';
 import TestimonialsSection from '../components/home/TestimonialsSection';
 import FAQSection from '../components/home/FAQSection';
-import NewsletterCTA from '../components/home/NewsletterCTA';
+import ContactSection from '../components/home/ContactSection';
 
 const HomePage = () => {
     const { products, getByCategory, newArrivals, searchQuery, filteredProducts, loading } = useShop();
+    const location = useLocation();
+
+    useEffect(() => {
+        if (location.hash) {
+            const element = document.getElementById(location.hash.replace('#', ''));
+            if (element) {
+                setTimeout(() => {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            }
+        } else {
+            window.scrollTo(0, 0);
+        }
+    }, [location]);
 
     // Loading State
     if (loading) {
@@ -71,21 +86,38 @@ const HomePage = () => {
     return (
         <div className="min-h-screen bg-white">
             <Navbar />
-            <Hero />
+            <div id="home">
+                <Hero />
+            </div>
 
             {/* Stats & Trust */}
-            <StatsSection />
+            <div id="why-choose-us">
+                <StatsSection />
 
-            {/* Intro / About snippet could go here but Features serves well */}
-            <FeaturesSection />
+                {/* Intro / About snippet could go here but Features serves well */}
+                <FeaturesSection />
+            </div>
 
-            {/* Product Showcase 1 */}
-            <div className="bg-gray-50">
-                <ProductSection title="New Arrivals" products={newArrivals.slice(0, 4)} linkTo="/category/new" />
+            <div id="products">
+                {/* Product Showcase 1 */}
+                <div className="bg-gray-50">
+                    <ProductSection title="New Arrivals" products={newArrivals.slice(0, 4)} linkTo="/category/new" />
+                </div>
+                {/* Product Showcase 2 */}
+                <div>
+                    <ProductSection title="Skincare Essentials" products={getByCategory('Skincare').slice(0, 4)} linkTo="/category/skincare" />
+                </div>
+
+                {/* Product Showcase 3 */}
+                <div>
+                    <ProductSection title="Trending Makeup" products={getByCategory('Makeup').slice(0, 4)} linkTo="/category/makeup" />
+                </div>
             </div>
 
             {/* Process Section */}
-            <ProcessSection />
+            <div id="others">
+                <ProcessSection />
+            </div>
 
             {/* Banner Quote Section */}
             <section className="py-32 bg-lumareo-black text-white text-center px-4">
@@ -97,25 +129,16 @@ const HomePage = () => {
                 </div>
             </section>
 
-            {/* Product Showcase 2 */}
-            <div>
-                <ProductSection title="Skincare Essentials" products={getByCategory('Skincare').slice(0, 4)} linkTo="/category/skincare" />
+            <div id="contact">
+                {/* FAQ & Support */}
+                <FAQSection />
+                {/* Testimonials */}
+                <TestimonialsSection />
+                {/* CTA */}
+                <ContactSection />
+
+                <Footer />
             </div>
-
-            {/* Testimonials */}
-            <TestimonialsSection />
-
-            <div>
-                <ProductSection title="Trending Makeup" products={getByCategory('Makeup').slice(0, 4)} linkTo="/category/makeup" />
-            </div>
-
-            {/* FAQ & Support */}
-            <FAQSection />
-
-            {/* CTA */}
-            <NewsletterCTA />
-
-            <Footer />
         </div>
     );
 };

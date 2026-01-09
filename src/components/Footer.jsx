@@ -1,5 +1,5 @@
-import React from 'react';
-import { Instagram, Facebook, Twitter, Phone, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Instagram, Facebook, Twitter } from 'lucide-react';
 
 const Footer = () => {
     return (
@@ -9,14 +9,14 @@ const Footer = () => {
 
                     {/* Brand */}
                     <div className="md:col-span-1">
-                        <h3 className="font-serif text-2xl font-semibold mb-6">LUMAREO</h3>
+                        <Link to="/" className="font-serif text-2xl font-semibold mb-6 block">LUMAREO</Link>
                         <p className="text-gray-600 font-light mb-6">
                             Elevating beauty through nature and science.
                         </p>
                         <div className="flex space-x-4 text-gray-600">
-                            <Instagram size={20} className="hover:text-black cursor-pointer" />
-                            <Facebook size={20} className="hover:text-black cursor-pointer" />
-                            <Twitter size={20} className="hover:text-black cursor-pointer" />
+                            <Instagram size={20} className="hover:text-[#FFDAB3] cursor-pointer transition-colors" />
+                            <Facebook size={20} className="hover:text-[#FFDAB3] cursor-pointer transition-colors" />
+                            <Twitter size={20} className="hover:text-[#FFDAB3] cursor-pointer transition-colors" />
                         </div>
                     </div>
 
@@ -24,20 +24,20 @@ const Footer = () => {
                     <div>
                         <h4 className="font-serif text-lg mb-6">Shop</h4>
                         <ul className="space-y-3 font-light text-gray-600">
-                            <li><a href="#" className="hover:text-black hover:underline">Skincare</a></li>
-                            <li><a href="#" className="hover:text-black hover:underline">Makeup</a></li>
-                            <li><a href="#" className="hover:text-black hover:underline">Sets</a></li>
-                            <li><a href="#" className="hover:text-black hover:underline">New Arrivals</a></li>
+                            <li><Link to="/category/skincare" className="hover:text-black hover:underline">Skincare</Link></li>
+                            <li><Link to="/category/makeup" className="hover:text-black hover:underline">Makeup</Link></li>
+                            <li><Link to="/category/sets" className="hover:text-black hover:underline">Sets</Link></li>
+                            <li><Link to="/category/new" className="hover:text-black hover:underline">New Arrivals</Link></li>
                         </ul>
                     </div>
 
                     <div>
                         <h4 className="font-serif text-lg mb-6">About</h4>
                         <ul className="space-y-3 font-light text-gray-600">
-                            <li><a href="#" className="hover:text-black hover:underline">Our Story</a></li>
-                            <li><a href="#" className="hover:text-black hover:underline">Sustainability</a></li>
-                            <li><a href="#" className="hover:text-black hover:underline">Careers</a></li>
-                            <li><a href="#" className="hover:text-black hover:underline">Contact Us</a></li>
+                            <li><Link to="/about" className="hover:text-black hover:underline">Our Story</Link></li>
+                            <li><Link to="/sustainability" className="hover:text-black hover:underline">Sustainability</Link></li>
+                            <li><Link to="/careers" className="hover:text-black hover:underline">Careers</Link></li>
+                            <li><Link to="/#contact" className="hover:text-black hover:underline">Contact Us</Link></li>
                         </ul>
                     </div>
 
@@ -51,7 +51,7 @@ const Footer = () => {
                                 placeholder="Your email address"
                                 className="bg-transparent w-full outline-none placeholder-gray-400 font-light"
                             />
-                            <button className="text-lumareo-black font-medium hover:text-gray-600">JOIN</button>
+                            <button className="text-lumareo-black font-medium hover:text-[#FFDAB3] transition-colors">JOIN</button>
                         </div>
                     </div>
                 </div>
@@ -59,8 +59,8 @@ const Footer = () => {
                 <div className="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 font-light">
                     <p>&copy; 2024 Lumareo Beauty. All rights reserved.</p>
                     <div className="flex space-x-6 mt-4 md:mt-0">
-                        <a href="#" className="hover:text-black">Privacy Policy</a>
-                        <a href="#" className="hover:text-black">Terms of Service</a>
+                        <Link to="/privacy" className="hover:text-black">Privacy Policy</Link>
+                        <Link to="/terms" className="hover:text-black">Terms of Service</Link>
                     </div>
                 </div>
             </div>
