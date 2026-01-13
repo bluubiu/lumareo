@@ -23,7 +23,7 @@ const AdminNavbar = () => {
             <div className="flex items-center justify-between w-full">
                 {/* Left: Brand */}
                 <div className="flex items-center gap-4">
-                    <h1 className="text-xl font-serif font-semibold text-lumareo-black">LUMAREO Admin</h1>
+                    <h1 className="text-xl font-serif font-semibold text-lumareo-black">LUMAREO</h1>
                 </div>
 
                 {/* Center: Search */}

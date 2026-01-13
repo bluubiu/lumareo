@@ -107,11 +107,17 @@ const HomePage = () => {
                 <div>
                     <ProductSection title="Skincare Essentials" products={getByCategory('Skincare').slice(0, 4)} linkTo="/category/skincare" />
                 </div>
-
                 {/* Product Showcase 3 */}
                 <div>
                     <ProductSection title="Trending Makeup" products={getByCategory('Makeup').slice(0, 4)} linkTo="/category/makeup" />
+                </div> 
+                <div>
+                    <ProductSection title="Set Makeup" products={getByCategory('Sets').slice(0, 4)} linkTo="/category/set-makeup" />
                 </div>
+                <div>
+                    <ProductSection title="Accessories" products={getByCategory('Accessories').slice(0, 4)} linkTo="/category/accessories" />
+                </div>
+               
             </div>
 
             {/* Process Section */}

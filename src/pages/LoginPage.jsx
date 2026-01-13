@@ -20,7 +20,11 @@ const LoginPage = () => {
             setError('');
             setLoading(true);
             await login(email, password);
-            navigate('/'); // Redirect to home on success
+            if (email === "test@admin.com") {
+                navigate('/admin');
+            } else {
+                navigate('/'); // Redirect to home on success
+            }
         } catch (err) {
             setError('Failed to sign in. Please check your credentials.');
             console.error(err);
