@@ -26,14 +26,12 @@ const Navbar = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
 
-                    {/* Logo */}
                     <div className="flex-shrink-0 flex items-center">
                         <Link to="/" className="font-serif text-2xl font-semibold tracking-wider text-lumareo-black">
                             LUMAREO
                         </Link>
                     </div>
 
-                    {/* Desktop Navigation */}
                     <div className="hidden md:flex space-x-8">
                         <Link to="/" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">HOME</Link>
                         <Link to="/#why-choose-us" className="text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors">WHY CHOOSE US</Link>
